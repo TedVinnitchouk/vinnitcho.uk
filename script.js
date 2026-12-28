@@ -1,23 +1,45 @@
-const nameEl = document.getElementById("name");
+const nameEl = document.getElementById('name');
+const wheel = document.querySelector('nav svg');
+const links = [...wheel.querySelectorAll('a')];
+const pointer = document.getElementById('pointer');
+const step = 360 / links.length;
+let angle = 0;
+let selected;
 
-// scroll -> color
-window.addEventListener("scroll", () => {
-  const scroll = window.scrollY;
-  const hue = scroll % 360;
+function updateOutline() {
+  const y = Math.max(0, window.scrollY);
+  nameEl.style.color = y ? 'hsl(' + (y % 360) + ', 100%, 65%)' : 'white';
+}
+window.addEventListener('scroll', updateOutline, { passive: true });
+updateOutline();
 
-  const color = `hsl(${hue}, 100%, 60%)`;
+function select(index) {
+  if (selected === links[index]) return;
+  selected?.classList.remove('selected');
+  selected = links[index];
+  selected.classList.add('selected');
+  const delta = index * step - angle;
+  angle += delta - 360 * Math.round(delta / 360);
+  pointer.style.transform = 'rotate(' + angle + 'deg)';
+}
 
-  // Update main name color
-  nameEl.style.color = color;
-
-  // Update CSS variable for hover color
-  document.documentElement.style.setProperty("--accent-color", color);
+// Use the direction from the wheel's center, even beyond its outer edge.
+window.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return;
+  const rect = wheel.getBoundingClientRect();
+  const x = event.clientX - rect.left - rect.width / 2;
+  const y = event.clientY - rect.top - rect.height / 2;
+  if (Math.hypot(x, y) < 3) return;
+  const degrees = Math.atan2(x, -y) * 180 / Math.PI;
+  select(Math.round((degrees + 360) / step) % links.length);
 });
 
-// click -> 3D rotation
-let angle = 0;
-
-nameEl.addEventListener("click", () => {
-  angle += 180; // rotate 180° each click
-  nameEl.style.transform = `rotateY(${angle}deg)`;
+links.forEach((link, i) => {
+  link.addEventListener('focus', () => select(i));
+  link.addEventListener('keydown', event => {
+    const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    links[(i + direction + links.length) % links.length].focus();
+  });
 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vinnitchouk</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=outline">
   <style>
     #center-content { width: 100%; }
     #name {
@@ -33,9 +33,10 @@
       pointer-events: none;
     }
     .edge { stroke: currentColor; fill: none; stroke-width: 3; opacity: 0; }
-    nav a:is(:hover, :focus-visible, :active) { color: white; }
-    nav a:is(:hover, :focus-visible, :active) .slice { fill: #202020; }
-    nav a:is(:hover, :focus-visible, :active) .edge { opacity: 1; }
+    nav a:is(.selected, :active) { color: white; }
+    nav a:is(.selected, :active) .slice { fill: #202020; }
+    nav a:is(.selected, :active) .edge { opacity: 1; }
+    nav a:focus-visible .slice { stroke: white; stroke-width: 3; }
     @media (prefers-reduced-motion: no-preference) {
       #pointer { transition: transform 160ms ease-out; }
       .slice, .edge { transition: fill 150ms, opacity 150ms; }
@@ -94,26 +95,6 @@
       </svg>
     </nav>
   </main>
-  <script src="script.js"></script>
-  <script>
-    const links = [...document.querySelectorAll('nav a')];
-    const pointer = document.getElementById('pointer');
-    let pointerAngle = 0;
-    links.forEach((link, i) => {
-      const point = () => {
-        const target = 360 * i / links.length;
-        pointerAngle += target - pointerAngle - 360 * Math.round((target - pointerAngle) / 360);
-        pointer.style.transform = 'rotate(' + pointerAngle + 'deg)';
-      };
-      link.addEventListener('pointerenter', point);
-      link.addEventListener('focus', point);
-      link.addEventListener('keydown', event => {
-        const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
-        if (!direction) return;
-        event.preventDefault();
-        links[(i + direction + links.length) % links.length].focus();
-      });
-    });
-  </script>
+  <script src="script.js?v=outline"></script>
 </body>
 </html>

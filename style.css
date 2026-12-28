@@ -26,7 +26,6 @@ body::-webkit-scrollbar {
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  perspective: 800px;
 }
 
 /* Main homepage title */
@@ -38,29 +37,8 @@ body::-webkit-scrollbar {
   margin-bottom: 28px;
 
   display: inline-block;
-  transform-style: preserve-3d;
-  transition: transform 0.6s ease;
-  cursor: pointer;
-
-  text-shadow:
-    1px 1px 0 #444,
-    2px 2px 0 #333,
-    3px 3px 0 #222;
-}
-
-/* Homepage links */
-#links a {
-  display: block;
-  margin: 10px 0;
-  color: white;
-  font-family: monospace;
-  font-size: clamp(14px, 1.8vw, 24px);
-  text-decoration: none;
-  transition: color 0.15s linear;
-}
-
-#links a:hover {
-  color: var(--accent-color);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1px, 0.015em) currentColor;
 }
 
 /* ------------------------------ */
