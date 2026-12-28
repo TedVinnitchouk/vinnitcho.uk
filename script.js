@@ -24,14 +24,27 @@ function select(index) {
 }
 
 // Use the direction from the wheel's center, even beyond its outer edge.
-window.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch') return;
+function selectAt(event) {
   const rect = wheel.getBoundingClientRect();
   const x = event.clientX - rect.left - rect.width / 2;
   const y = event.clientY - rect.top - rect.height / 2;
-  if (Math.hypot(x, y) < 3) return;
+  if (Math.hypot(x, y) < 3) {
+    if (!selected) select(0);
+    return;
+  }
   const degrees = Math.atan2(x, -y) * 180 / Math.PI;
   select(Math.round((degrees + 360) / step) % links.length);
+}
+
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'touch') selectAt(event);
+});
+
+document.addEventListener('click', event => {
+  // Leave normal link clicks and keyboard activation to the browser.
+  if (event.defaultPrevented || event.button !== 0 || event.target.closest('a')) return;
+  if (!selected) selectAt(event);
+  window.location.assign(selected.getAttribute('href'));
 });
 
 links.forEach((link, i) => {
