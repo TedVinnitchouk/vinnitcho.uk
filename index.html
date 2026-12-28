@@ -49,16 +49,11 @@
     }
     .label {
       text-anchor: middle;
-      font: 32px 'Bebas Neue', sans-serif;
-      letter-spacing: 0.035em;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linejoin: round;
+      font: 23px monospace;
+      fill: currentColor;
       pointer-events: none;
     }
     .edge { stroke: currentColor; fill: none; stroke-width: 3; opacity: 0; }
-    nav a:is(.selected, :active) .label { stroke-width: 2; }
     nav a:is(.selected, :active) .slice { fill: color-mix(in srgb, var(--accent, white) 13%, black); }
     nav a:is(.selected, :active) .edge { opacity: 1; }
     nav a:focus-visible .slice { stroke-opacity: 1; stroke-width: 3; }
@@ -67,7 +62,7 @@
       .slice, .edge { transition: opacity 150ms; }
     }
     @media (max-width: 480px) {
-      .label { stroke-width: 1.9; }
+      .label { font-size: 26px; }
     }
   </style>
 </head>
@@ -116,7 +111,7 @@
               <use href="#segment" class="slice"/>
               <use href="#arc" class="edge"/>
             </g>
-            <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.05em">Inspire Me</tspan></text>
+            <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.25em">Inspire Me</tspan></text>
           </a>
         </svg>
       </nav>
