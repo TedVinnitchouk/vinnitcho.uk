@@ -43,11 +43,20 @@ window.addEventListener('pointermove', event => {
 document.addEventListener('click', event => {
   // Leave normal link clicks and keyboard activation to the browser.
   if (event.defaultPrevented || event.button !== 0 || event.target.closest('a')) return;
-  if (!selected) selectAt(event);
+  if (!selected || event.pointerType === 'touch') selectAt(event);
   window.location.assign(selected.getAttribute('href'));
 });
 
 links.forEach((link, i) => {
+  link.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') select(i);
+  });
+  link.addEventListener('pointercancel', () => {
+    if (selected === link) {
+      link.classList.remove('selected');
+      selected = null;
+    }
+  });
   link.addEventListener('focus', () => select(i));
   link.addEventListener('keydown', event => {
     const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];

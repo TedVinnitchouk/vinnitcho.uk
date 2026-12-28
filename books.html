@@ -22,6 +22,20 @@
       font-size: 14px;
     }
 
+    .shelves a {
+      display: block;
+      color: inherit;
+    }
+
+    .shelves a:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (hover: hover) {
+      .shelves a:hover { opacity: 0.82; }
+    }
+
     .shelves img {
       display: block;
       width: 100%;
@@ -40,7 +54,7 @@
       grid-column: span 2;
     }
 
-    .reading section:first-child img {
+    .reading section:first-child a {
       width: calc(50% - 9px);
     }
 
@@ -49,7 +63,7 @@
       .shelves { grid-template-columns: repeat(3, 1fr); }
       .reading { grid-template-columns: 1fr 1fr; }
       .reading section:first-child { grid-column: auto; }
-      .reading section:first-child img { width: 100%; }
+      .reading section:first-child a { width: 100%; }
     }
   </style>
 </head>
@@ -65,77 +79,77 @@
     <div class="shelves reading">
       <section>
         <h2>Currently reading</h2>
-        <img src="/covers/one-flew-over-the-cuckoos-nest.webp" alt="One Flew Over the Cuckoo’s Nest by Ken Kesey" title="One Flew Over the Cuckoo’s Nest by Ken Kesey">
+        <a href="https://www.goodreads.com/book/show/10700229" target="_blank" rel="noopener noreferrer"><img src="/covers/one-flew-over-the-cuckoos-nest.webp" alt="One Flew Over the Cuckoo’s Nest by Ken Kesey" title="One Flew Over the Cuckoo’s Nest by Ken Kesey"></a>
       </section>
     </div>
 
     <p class="page-text">Books I’ve read</p>
 
     <ul class="shelves">
-      <li><img src="/covers/putins-people.webp" alt="Putin’s People by Catherine Belton" title="Putin’s People by Catherine Belton"></li>
-      <li><img src="/covers/east-of-eden.webp" alt="East of Eden by John Steinbeck" title="East of Eden by John Steinbeck"></li>
-      <li><img src="/covers/invisible-man.webp" alt="Invisible Man by Ralph Ellison" title="Invisible Man by Ralph Ellison"></li>
-      <li><img src="/covers/the-tunnel.webp" alt="The Tunnel by Ernesto Sabato" title="The Tunnel by Ernesto Sabato"></li>
-      <li><img src="/covers/the-trial.webp" alt="The Trial by Franz Kafka" title="The Trial by Franz Kafka"></li>
-      <li><img src="/covers/stoner.webp" alt="Stoner by John Williams" title="Stoner by John Williams"></li>
-      <li><img src="/covers/the-unbearable-lightness-of-being.webp" alt="The Unbearable Lightness of Being by Milan Kundera" title="The Unbearable Lightness of Being by Milan Kundera"></li>
-      <li><img src="/covers/madonna-in-a-fur-coat.webp" alt="Madonna in a Fur Coat by Sabahattin Ali" title="Madonna in a Fur Coat by Sabahattin Ali"></li>
-      <li><img src="/covers/the-picture-of-dorian-gray.webp" alt="The Picture of Dorian Gray by Oscar Wilde" title="The Picture of Dorian Gray by Oscar Wilde"></li>
-      <li><img src="/covers/frankenstein.webp" alt="Frankenstein by Mary Shelley" title="Frankenstein by Mary Shelley" loading="lazy"></li>
-      <li><img src="/covers/white-nights.webp" alt="White Nights by Fyodor Dostoevsky" title="White Nights by Fyodor Dostoevsky" loading="lazy"></li>
-      <li><img src="/covers/the-gambler.webp" alt="The Gambler by Fyodor Dostoevsky" title="The Gambler by Fyodor Dostoevsky" loading="lazy"></li>
-      <li><img src="/covers/the-patriarch.webp" alt="The Patriarch by David Nasaw" title="The Patriarch by David Nasaw" loading="lazy"></li>
-      <li><img src="/covers/the-metamorphosis.webp" alt="The Metamorphosis by Franz Kafka" title="The Metamorphosis by Franz Kafka" loading="lazy"></li>
-      <li><img src="/covers/desperate-characters.webp" alt="Desperate Characters by Paula Fox" title="Desperate Characters by Paula Fox" loading="lazy"></li>
-      <li><img src="/covers/the-stranger.webp" alt="The Stranger by Albert Camus" title="The Stranger by Albert Camus" loading="lazy"></li>
-      <li><img src="/covers/the-fall.webp" alt="The Fall by Albert Camus" title="The Fall by Albert Camus" loading="lazy"></li>
-      <li><img src="/covers/the-end-of-tsarist-russia.webp" alt="The End of Tsarist Russia by Dominic Lieven" title="The End of Tsarist Russia by Dominic Lieven" loading="lazy"></li>
-      <li><img src="/covers/bloodlands.webp" alt="Bloodlands by Timothy Snyder" title="Bloodlands by Timothy Snyder" loading="lazy"></li>
-      <li><img src="/covers/the-man-without-a-face.webp" alt="The Man Without a Face by Masha Gessen" title="The Man Without a Face by Masha Gessen" loading="lazy"></li>
-      <li><img src="/covers/the-lexus-and-the-olive-tree.webp" alt="The Lexus and the Olive Tree by Thomas L. Friedman" title="The Lexus and the Olive Tree by Thomas L. Friedman" loading="lazy"></li>
-      <li><img src="/covers/world-order.webp" alt="World Order by Henry Kissinger" title="World Order by Henry Kissinger" loading="lazy"></li>
-      <li><img src="/covers/leadership.webp" alt="Leadership by Henry Kissinger" title="Leadership by Henry Kissinger" loading="lazy"></li>
-      <li><img src="/covers/the-great-escape.webp" alt="The Great Escape by Angus Deaton" title="The Great Escape by Angus Deaton" loading="lazy"></li>
-      <li><img src="/covers/bobby-kennedy.webp" alt="Bobby Kennedy by Chris Matthews" title="Bobby Kennedy by Chris Matthews" loading="lazy"></li>
-      <li><img src="/covers/war-and-peace.webp" alt="War and Peace by Leo Tolstoy" title="War and Peace by Leo Tolstoy" loading="lazy"></li>
-      <li><img src="/covers/1984.webp" alt="1984 by George Orwell" title="1984 by George Orwell" loading="lazy"></li>
-      <li><img src="/covers/black-earth.webp" alt="Black Earth by Timothy Snyder" title="Black Earth by Timothy Snyder" loading="lazy"></li>
-      <li><img src="/covers/city-of-thieves.webp" alt="City of Thieves by David Benioff" title="City of Thieves by David Benioff" loading="lazy"></li>
-      <li><img src="/covers/anna-karenina.webp" alt="Anna Karenina by Leo Tolstoy" title="Anna Karenina by Leo Tolstoy" loading="lazy"></li>
-      <li><img src="/covers/a-gentleman-in-moscow.webp" alt="A Gentleman in Moscow by Amor Towles" title="A Gentleman in Moscow by Amor Towles" loading="lazy"></li>
-      <li><img src="/covers/chip-war.webp" alt="Chip War by Chris Miller" title="Chip War by Chris Miller" loading="lazy"></li>
-      <li><img src="/covers/financial-cold-war.webp" alt="Financial Cold War by James A. Fok" title="Financial Cold War by James A. Fok" loading="lazy"></li>
-      <li><img src="/covers/barbarians-at-the-gate.webp" alt="Barbarians at the Gate by Bryan Burrough and John Helyar" title="Barbarians at the Gate by Bryan Burrough and John Helyar" loading="lazy"></li>
-      <li><img src="/covers/the-chukchi-bible.webp" alt="The Chukchi Bible by Yuri Rytkheu" title="The Chukchi Bible by Yuri Rytkheu" loading="lazy"></li>
-      <li><img src="/covers/mindhunter.webp" alt="Mindhunter by John E. Douglas and Mark Olshaker" title="Mindhunter by John E. Douglas and Mark Olshaker" loading="lazy"></li>
-      <li><img src="/covers/against-the-world.webp" alt="Against the World by Tara Zahra" title="Against the World by Tara Zahra" loading="lazy"></li>
-      <li><img src="/covers/the-end-of-poverty.webp" alt="The End of Poverty by Jeffrey Sachs" title="The End of Poverty by Jeffrey Sachs" loading="lazy"></li>
-      <li><img src="/covers/the-ascent-of-money.webp" alt="The Ascent of Money by Niall Ferguson" title="The Ascent of Money by Niall Ferguson" loading="lazy"></li>
-      <li><img src="/covers/columbine.webp" alt="Columbine by Dave Cullen" title="Columbine by Dave Cullen" loading="lazy"></li>
-      <li><img src="/covers/how-democracies-die.webp" alt="How Democracies Die by Steven Levitsky and Daniel Ziblatt" title="How Democracies Die by Steven Levitsky and Daniel Ziblatt" loading="lazy"></li>
-      <li><img src="/covers/the-slynx.webp" alt="The Slynx by Tatyana Tolstaya" title="The Slynx by Tatyana Tolstaya" loading="lazy"></li>
-      <li><img src="/covers/generation-p.webp" alt="Generation P by Victor Pelevin" title="Generation P by Victor Pelevin" loading="lazy"></li>
-      <li><img src="/covers/what-it-takes.webp" alt="What It Takes by Stephen A. Schwarzman" title="What It Takes by Stephen A. Schwarzman" loading="lazy"></li>
-      <li><img src="/covers/the-future-is-history.webp" alt="The Future Is History by Masha Gessen" title="The Future Is History by Masha Gessen" loading="lazy"></li>
-      <li><img src="/covers/opening-natos-door.webp" alt="Opening NATO's Door by Ronald D. Asmus" title="Opening NATO's Door by Ronald D. Asmus" loading="lazy"></li>
-      <li><img src="/covers/hadji-murad.webp" alt="Hadji Murad by Leo Tolstoy" title="Hadji Murad by Leo Tolstoy" loading="lazy"></li>
-      <li><img src="/covers/from-cold-war-to-hot-peace.webp" alt="From Cold War to Hot Peace by Michael McFaul" title="From Cold War to Hot Peace by Michael McFaul" loading="lazy"></li>
-      <li><img src="/covers/the-cold-war.webp" alt="The Cold War: A New History by John Lewis Gaddis" title="The Cold War: A New History by John Lewis Gaddis" loading="lazy"></li>
-      <li><img src="/covers/the-ideas-that-conquered-the-world.webp" alt="The Ideas That Conquered the World by Michael Mandelbaum" title="The Ideas That Conquered the World by Michael Mandelbaum" loading="lazy"></li>
-      <li><img src="/covers/the-road-to-unfreedom.webp" alt="The Road to Unfreedom by Timothy Snyder" title="The Road to Unfreedom by Timothy Snyder" loading="lazy"></li>
-      <li><img src="/covers/discipline-and-punish.webp" alt="Discipline and Punish by Michel Foucault" title="Discipline and Punish by Michel Foucault" loading="lazy"></li>
-      <li><img src="/covers/realism-and-democracy.webp" alt="Realism and Democracy by Elliott Abrams" title="Realism and Democracy by Elliott Abrams" loading="lazy"></li>
-      <li><img src="/covers/in-the-graveyard-of-empires.webp" alt="In the Graveyard of Empires by Seth G. Jones" title="In the Graveyard of Empires by Seth G. Jones" loading="lazy"></li>
-      <li><img src="/covers/the-death-of-ivan-ilyich.webp" alt="The Death of Ivan Ilyich by Leo Tolstoy" title="The Death of Ivan Ilyich by Leo Tolstoy" loading="lazy"></li>
-      <li><img src="/covers/crime-and-punishment.webp" alt="Crime and Punishment by Fyodor Dostoevsky" title="Crime and Punishment by Fyodor Dostoevsky" loading="lazy"></li>
-      <li><img src="/covers/the-impossible-presidency.webp" alt="The Impossible Presidency by Jeremi Suri" title="The Impossible Presidency by Jeremi Suri" loading="lazy"></li>
-      <li><img src="/covers/playing-with-fire.webp" alt="Playing with Fire by Lawrence O'Donnell" title="Playing with Fire by Lawrence O'Donnell" loading="lazy"></li>
-      <li><img src="/covers/colossus.webp" alt="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" title="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" loading="lazy"></li>
-      <li><img src="/covers/the-age-of-surveillance-capitalism.webp" alt="The Age of Surveillance Capitalism by Shoshana Zuboff" title="The Age of Surveillance Capitalism by Shoshana Zuboff" loading="lazy"></li>
-      <li><img src="/covers/against-democracy.webp" alt="Against Democracy by Jason Brennan" title="Against Democracy by Jason Brennan" loading="lazy"></li>
-      <li><img src="/covers/political-tribes.webp" alt="Political Tribes by Amy Chua" title="Political Tribes by Amy Chua" loading="lazy"></li>
-      <li><img src="/covers/taras-bulba.webp" alt="Taras Bulba by Nikolai Gogol" title="Taras Bulba by Nikolai Gogol" loading="lazy"></li>
-      <li><img src="/covers/the-power-of-the-powerless.webp" alt="The Power of the Powerless by Václav Havel" title="The Power of the Powerless by Václav Havel" loading="lazy"></li>
+      <li><a href="https://www.goodreads.com/book/show/53808287" target="_blank" rel="noopener noreferrer"><img src="/covers/putins-people.webp" alt="Putin’s People by Catherine Belton" title="Putin’s People by Catherine Belton"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/4408" target="_blank" rel="noopener noreferrer"><img src="/covers/east-of-eden.webp" alt="East of Eden by John Steinbeck" title="East of Eden by John Steinbeck"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/34446051" target="_blank" rel="noopener noreferrer"><img src="/covers/invisible-man.webp" alt="Invisible Man by Ralph Ellison" title="Invisible Man by Ralph Ellison"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/1668" target="_blank" rel="noopener noreferrer"><img src="/covers/the-tunnel.webp" alt="The Tunnel by Ernesto Sabato" title="The Tunnel by Ernesto Sabato"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/1133863" target="_blank" rel="noopener noreferrer"><img src="/covers/the-trial.webp" alt="The Trial by Franz Kafka" title="The Trial by Franz Kafka"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/7845278" target="_blank" rel="noopener noreferrer"><img src="/covers/stoner.webp" alt="Stoner by John Williams" title="Stoner by John Williams"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/96573" target="_blank" rel="noopener noreferrer"><img src="/covers/the-unbearable-lightness-of-being.webp" alt="The Unbearable Lightness of Being by Milan Kundera" title="The Unbearable Lightness of Being by Milan Kundera"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/52379413" target="_blank" rel="noopener noreferrer"><img src="/covers/madonna-in-a-fur-coat.webp" alt="Madonna in a Fur Coat by Sabahattin Ali" title="Madonna in a Fur Coat by Sabahattin Ali"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/48324" target="_blank" rel="noopener noreferrer"><img src="/covers/the-picture-of-dorian-gray.webp" alt="The Picture of Dorian Gray by Oscar Wilde" title="The Picture of Dorian Gray by Oscar Wilde"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/801675" target="_blank" rel="noopener noreferrer"><img src="/covers/frankenstein.webp" alt="Frankenstein by Mary Shelley" title="Frankenstein by Mary Shelley" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/60100481" target="_blank" rel="noopener noreferrer"><img src="/covers/white-nights.webp" alt="White Nights by Fyodor Dostoevsky" title="White Nights by Fyodor Dostoevsky" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/17355717" target="_blank" rel="noopener noreferrer"><img src="/covers/the-gambler.webp" alt="The Gambler by Fyodor Dostoevsky" title="The Gambler by Fyodor Dostoevsky" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/17707753" target="_blank" rel="noopener noreferrer"><img src="/covers/the-patriarch.webp" alt="The Patriarch by David Nasaw" title="The Patriarch by David Nasaw" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/18658918" target="_blank" rel="noopener noreferrer"><img src="/covers/the-metamorphosis.webp" alt="The Metamorphosis by Franz Kafka" title="The Metamorphosis by Franz Kafka" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/12955701" target="_blank" rel="noopener noreferrer"><img src="/covers/desperate-characters.webp" alt="Desperate Characters by Paula Fox" title="Desperate Characters by Paula Fox" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/37506" target="_blank" rel="noopener noreferrer"><img src="/covers/the-stranger.webp" alt="The Stranger by Albert Camus" title="The Stranger by Albert Camus" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/26005211" target="_blank" rel="noopener noreferrer"><img src="/covers/the-fall.webp" alt="The Fall by Albert Camus" title="The Fall by Albert Camus" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/218626726" target="_blank" rel="noopener noreferrer"><img src="/covers/the-end-of-tsarist-russia.webp" alt="The End of Tsarist Russia by Dominic Lieven" title="The End of Tsarist Russia by Dominic Lieven" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/13587174" target="_blank" rel="noopener noreferrer"><img src="/covers/bloodlands.webp" alt="Bloodlands by Timothy Snyder" title="Bloodlands by Timothy Snyder" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/15808571" target="_blank" rel="noopener noreferrer"><img src="/covers/the-man-without-a-face.webp" alt="The Man Without a Face by Masha Gessen" title="The Man Without a Face by Masha Gessen" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/1034533" target="_blank" rel="noopener noreferrer"><img src="/covers/the-lexus-and-the-olive-tree.webp" alt="The Lexus and the Olive Tree by Thomas L. Friedman" title="The Lexus and the Olive Tree by Thomas L. Friedman" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/23494661" target="_blank" rel="noopener noreferrer"><img src="/covers/world-order.webp" alt="World Order by Henry Kissinger" title="World Order by Henry Kissinger" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/59852789" target="_blank" rel="noopener noreferrer"><img src="/covers/leadership.webp" alt="Leadership by Henry Kissinger" title="Leadership by Henry Kissinger" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/27906480" target="_blank" rel="noopener noreferrer"><img src="/covers/the-great-escape.webp" alt="The Great Escape by Angus Deaton" title="The Great Escape by Angus Deaton" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/39653286" target="_blank" rel="noopener noreferrer"><img src="/covers/bobby-kennedy.webp" alt="Bobby Kennedy by Chris Matthews" title="Bobby Kennedy by Chris Matthews" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/873487" target="_blank" rel="noopener noreferrer"><img src="/covers/war-and-peace.webp" alt="War and Peace by Leo Tolstoy" title="War and Peace by Leo Tolstoy" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/61137908" target="_blank" rel="noopener noreferrer"><img src="/covers/1984.webp" alt="1984 by George Orwell" title="1984 by George Orwell" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/26889288" target="_blank" rel="noopener noreferrer"><img src="/covers/black-earth.webp" alt="Black Earth by Timothy Snyder" title="Black Earth by Timothy Snyder" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/50239528" target="_blank" rel="noopener noreferrer"><img src="/covers/city-of-thieves.webp" alt="City of Thieves by David Benioff" title="City of Thieves by David Benioff" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/13254689" target="_blank" rel="noopener noreferrer"><img src="/covers/anna-karenina.webp" alt="Anna Karenina by Leo Tolstoy" title="Anna Karenina by Leo Tolstoy" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/29496297" target="_blank" rel="noopener noreferrer"><img src="/covers/a-gentleman-in-moscow.webp" alt="A Gentleman in Moscow by Amor Towles" title="A Gentleman in Moscow by Amor Towles" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/60321977" target="_blank" rel="noopener noreferrer"><img src="/covers/chip-war.webp" alt="Chip War by Chris Miller" title="Chip War by Chris Miller" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/59142793" target="_blank" rel="noopener noreferrer"><img src="/covers/financial-cold-war.webp" alt="Financial Cold War by James A. Fok" title="Financial Cold War by James A. Fok" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/1024765" target="_blank" rel="noopener noreferrer"><img src="/covers/barbarians-at-the-gate.webp" alt="Barbarians at the Gate by Bryan Burrough and John Helyar" title="Barbarians at the Gate by Bryan Burrough and John Helyar" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/8248755" target="_blank" rel="noopener noreferrer"><img src="/covers/the-chukchi-bible.webp" alt="The Chukchi Bible by Yuri Rytkheu" title="The Chukchi Bible by Yuri Rytkheu" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/13650172" target="_blank" rel="noopener noreferrer"><img src="/covers/mindhunter.webp" alt="Mindhunter by John E. Douglas and Mark Olshaker" title="Mindhunter by John E. Douglas and Mark Olshaker" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/61089447" target="_blank" rel="noopener noreferrer"><img src="/covers/against-the-world.webp" alt="Against the World by Tara Zahra" title="Against the World by Tara Zahra" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/77529" target="_blank" rel="noopener noreferrer"><img src="/covers/the-end-of-poverty.webp" alt="The End of Poverty by Jeffrey Sachs" title="The End of Poverty by Jeffrey Sachs" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/60303139" target="_blank" rel="noopener noreferrer"><img src="/covers/the-ascent-of-money.webp" alt="The Ascent of Money by Niall Ferguson" title="The Ascent of Money by Niall Ferguson" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/7357921" target="_blank" rel="noopener noreferrer"><img src="/covers/columbine.webp" alt="Columbine by Dave Cullen" title="Columbine by Dave Cullen" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/41948256" target="_blank" rel="noopener noreferrer"><img src="/covers/how-democracies-die.webp" alt="How Democracies Die by Steven Levitsky and Daniel Ziblatt" title="How Democracies Die by Steven Levitsky and Daniel Ziblatt" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/49665102" target="_blank" rel="noopener noreferrer"><img src="/covers/the-slynx.webp" alt="The Slynx by Tatyana Tolstaya" title="The Slynx by Tatyana Tolstaya" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/21801743" target="_blank" rel="noopener noreferrer"><img src="/covers/generation-p.webp" alt="Generation P by Victor Pelevin" title="Generation P by Victor Pelevin" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/45733286" target="_blank" rel="noopener noreferrer"><img src="/covers/what-it-takes.webp" alt="What It Takes by Stephen A. Schwarzman" title="What It Takes by Stephen A. Schwarzman" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/34713325" target="_blank" rel="noopener noreferrer"><img src="/covers/the-future-is-history.webp" alt="The Future Is History by Masha Gessen" title="The Future Is History by Masha Gessen" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/2588641" target="_blank" rel="noopener noreferrer"><img src="/covers/opening-natos-door.webp" alt="Opening NATO's Door by Ronald D. Asmus" title="Opening NATO's Door by Ronald D. Asmus" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/19240457" target="_blank" rel="noopener noreferrer"><img src="/covers/hadji-murad.webp" alt="Hadji Murad by Leo Tolstoy" title="Hadji Murad by Leo Tolstoy" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/36643957" target="_blank" rel="noopener noreferrer"><img src="/covers/from-cold-war-to-hot-peace.webp" alt="From Cold War to Hot Peace by Michael McFaul" title="From Cold War to Hot Peace by Michael McFaul" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/28432" target="_blank" rel="noopener noreferrer"><img src="/covers/the-cold-war.webp" alt="The Cold War: A New History by John Lewis Gaddis" title="The Cold War: A New History by John Lewis Gaddis" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/189455" target="_blank" rel="noopener noreferrer"><img src="/covers/the-ideas-that-conquered-the-world.webp" alt="The Ideas That Conquered the World by Michael Mandelbaum" title="The Ideas That Conquered the World by Michael Mandelbaum" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/40195061" target="_blank" rel="noopener noreferrer"><img src="/covers/the-road-to-unfreedom.webp" alt="The Road to Unfreedom by Timothy Snyder" title="The Road to Unfreedom by Timothy Snyder" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/131963930" target="_blank" rel="noopener noreferrer"><img src="/covers/discipline-and-punish.webp" alt="Discipline and Punish by Michel Foucault" title="Discipline and Punish by Michel Foucault" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/34890804" target="_blank" rel="noopener noreferrer"><img src="/covers/realism-and-democracy.webp" alt="Realism and Democracy by Elliott Abrams" title="Realism and Democracy by Elliott Abrams" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/5928417" target="_blank" rel="noopener noreferrer"><img src="/covers/in-the-graveyard-of-empires.webp" alt="In the Graveyard of Empires by Seth G. Jones" title="In the Graveyard of Empires by Seth G. Jones" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/160377" target="_blank" rel="noopener noreferrer"><img src="/covers/the-death-of-ivan-ilyich.webp" alt="The Death of Ivan Ilyich by Leo Tolstoy" title="The Death of Ivan Ilyich by Leo Tolstoy" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/7152" target="_blank" rel="noopener noreferrer"><img src="/covers/crime-and-punishment.webp" alt="Crime and Punishment by Fyodor Dostoevsky" title="Crime and Punishment by Fyodor Dostoevsky" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/35681664" target="_blank" rel="noopener noreferrer"><img src="/covers/the-impossible-presidency.webp" alt="The Impossible Presidency by Jeremi Suri" title="The Impossible Presidency by Jeremi Suri" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/34346496" target="_blank" rel="noopener noreferrer"><img src="/covers/playing-with-fire.webp" alt="Playing with Fire by Lawrence O'Donnell" title="Playing with Fire by Lawrence O'Donnell" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/173744" target="_blank" rel="noopener noreferrer"><img src="/covers/colossus.webp" alt="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" title="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/52595349" target="_blank" rel="noopener noreferrer"><img src="/covers/the-age-of-surveillance-capitalism.webp" alt="The Age of Surveillance Capitalism by Shoshana Zuboff" title="The Age of Surveillance Capitalism by Shoshana Zuboff" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/228489214" target="_blank" rel="noopener noreferrer"><img src="/covers/against-democracy.webp" alt="Against Democracy by Jason Brennan" title="Against Democracy by Jason Brennan" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/40655159" target="_blank" rel="noopener noreferrer"><img src="/covers/political-tribes.webp" alt="Political Tribes by Amy Chua" title="Political Tribes by Amy Chua" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/51975750" target="_blank" rel="noopener noreferrer"><img src="/covers/taras-bulba.webp" alt="Taras Bulba by Nikolai Gogol" title="Taras Bulba by Nikolai Gogol" loading="lazy"></a></li>
+      <li><a href="https://www.goodreads.com/book/show/384786" target="_blank" rel="noopener noreferrer"><img src="/covers/the-power-of-the-powerless.webp" alt="The Power of the Powerless by Václav Havel" title="The Power of the Powerless by Václav Havel" loading="lazy"></a></li>
     </ul>
   </div>
 </body>

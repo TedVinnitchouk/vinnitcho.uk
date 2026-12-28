@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vinnitchouk</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=outline">
@@ -61,8 +61,31 @@
       #pointer { transition: transform 160ms ease-out; }
       .slice, .edge { transition: opacity 150ms; }
     }
-    @media (max-width: 480px) {
-      .label { font-size: 26px; }
+    @media (max-width: 600px), (pointer: coarse) {
+      #center-content {
+        box-sizing: border-box;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+                 env(safe-area-inset-bottom) env(safe-area-inset-left);
+        --wheel: min(94vw, 56vh, 400px);
+        --wheel: min(94vw, 56svh, 400px);
+      }
+      #center-content::before { flex: 1.5; }
+      #name { -webkit-text-stroke-width: max(1.4px, 0.017em); }
+      nav a { -webkit-tap-highlight-color: transparent; }
+      .label { font-size: 28px; }
+      a[href="inspirations.html"] .label { font-size: 24px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+      #center-content {
+        flex-direction: row;
+        justify-content: space-evenly;
+        --wheel: min(44vw, 88vh);
+        --wheel: min(44vw, 88svh);
+        --title: 10vw;
+      }
+      #center-content::before { display: none; }
+      .wheel-space { flex: none; }
+      nav { transform: none; }
     }
   </style>
 </head>
@@ -117,6 +140,6 @@
       </nav>
     </div>
   </main>
-  <script src="script.js?v=wheel-color"></script>
+  <script src="script.js?v=touch"></script>
 </body>
 </html>
