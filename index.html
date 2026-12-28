@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vinnitchouk</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=outline">
   <style>
     body { cursor: pointer; }
@@ -25,9 +24,15 @@
     #name {
       color: var(--accent, white);
       font-size: var(--title);
-      line-height: 1;
+      width: 3.999em;
+      height: 1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: max(1px, 0.015em);
+      stroke-linejoin: round;
       margin: 0;
     }
+    #name path { vector-effect: non-scaling-stroke; }
     .wheel-space {
       display: grid;
       place-items: center;
@@ -70,7 +75,7 @@
         --wheel: min(94vw, 56svh, 400px);
       }
       #center-content::before { flex: 1.5; }
-      #name { -webkit-text-stroke-width: max(1.4px, 0.017em); }
+      #name { stroke-width: max(1.4px, 0.017em); }
       nav a { -webkit-tap-highlight-color: transparent; }
       .label { font-size: 28px; }
       a[href="inspirations.html"] .label { font-size: 24px; }
@@ -84,7 +89,8 @@
         --title: 10vw;
       }
       #center-content::before { display: none; }
-      .wheel-space { flex: none; }
+      #name path { vector-effect: non-scaling-stroke; }
+    .wheel-space { flex: none; }
       nav { transform: none; }
     }
   </style>
@@ -92,7 +98,20 @@
 <body>
   <div id="scroll-area"></div>
   <main id="center-content">
-    <div id="name">Vinnitchouk</div>
+    <!-- Bebas Neue outlines keep the name independent of web font loading. -->
+    <svg id="name" viewBox="0 0 3999 1000" role="img" aria-label="Vinnitchouk">
+      <path d="M12 100H123L195 643H197L269 100H370L264 800H118Z"/>
+      <path d="M423 100H533V800H423Z"/>
+      <path d="M615 100H753L860 519H862V100H960V800H847L715 289H713V800H615Z"/>
+      <path d="M1042 100H1180L1287 519H1289V100H1387V800H1274L1142 289H1140V800H1042Z"/>
+      <path d="M1469 100H1579V800H1469Z"/>
+      <path d="M1747 200H1632V100H1972V200H1857V800H1747Z"/>
+      <path d="M2014 638V262Q2014 180 2055.5 135.0Q2097 90 2176 90Q2255 90 2296.5 135.0Q2338 180 2338 262V336H2234V255Q2234 190 2179 190Q2124 190 2124 255V646Q2124 710 2179 710Q2234 710 2234 646V539H2338V638Q2338 720 2296.5 765.0Q2255 810 2176 810Q2097 810 2055.5 765.0Q2014 720 2014 638Z"/>
+      <path d="M2404 100H2514V385H2632V100H2742V800H2632V485H2514V800H2404Z"/>
+      <path d="M2816 634V266Q2816 182 2859.0 136.0Q2902 90 2983 90Q3064 90 3107.0 136.0Q3150 182 3150 266V634Q3150 718 3107.0 764.0Q3064 810 2983 810Q2902 810 2859.0 764.0Q2816 718 2816 634ZM3040 641V259Q3040 190 2983 190Q2926 190 2926 259V641Q2926 710 2983 710Q3040 710 3040 641Z"/>
+      <path d="M3220 634V100H3330V642Q3330 678 3344.5 694.0Q3359 710 3386 710Q3413 710 3427.5 694.0Q3442 678 3442 642V100H3548V634Q3548 719 3506.0 764.5Q3464 810 3384 810Q3304 810 3262.0 764.5Q3220 719 3220 634Z"/>
+      <path d="M3626 100H3736V395L3876 100H3986L3855 357L3988 800H3873L3780 488L3736 577V800H3626Z"/>
+    </svg>
     <div class="wheel-space">
       <nav aria-label="Main">
         <svg viewBox="-301 -301 602 602" xmlns="http://www.w3.org/2000/svg">
