@@ -7,6 +7,51 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css" />
+  <style>
+    .shelves {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+      gap: 26px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .shelves h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .shelves img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      object-position: bottom left;
+    }
+
+    .reading {
+      margin: 32px 0;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #333;
+    }
+
+    .reading section:first-child {
+      grid-column: span 2;
+    }
+
+    .reading section:first-child img {
+      width: calc(50% - 9px);
+    }
+
+    @media (max-width: 540px) {
+      #page-container { margin: 20px auto; }
+      .shelves { grid-template-columns: repeat(3, 1fr); }
+      .reading { grid-template-columns: 1fr 1fr; }
+      .reading section:first-child { grid-column: auto; }
+      .reading section:first-child img { width: 100%; }
+    }
+  </style>
 </head>
 <body>
 
@@ -17,60 +62,84 @@
 
     <p class="page-text">I love books and would spend all of my time reading if I could.</p>
 
-    <p class="page-text">I am currently reading Putin's People by Catherine Belton.</p>
+    <div class="shelves reading">
+      <section>
+        <h2>Currently reading</h2>
+        <img src="/covers/one-flew-over-the-cuckoos-nest.webp" alt="One Flew Over the Cuckoo’s Nest by Ken Kesey" title="One Flew Over the Cuckoo’s Nest by Ken Kesey">
+      </section>
+      <section>
+        <h2>To read</h2>
+        <img src="/covers/putins-people.webp" alt="Putin’s People by Catherine Belton" title="Putin’s People by Catherine Belton">
+      </section>
+    </div>
 
     <p class="page-text">The following books have had an outsized impact on shaping my worldview (in no particular order).</p>
 
-    <ul class="page-text">
-      <li>The End of Tsarist Russia by Dominic Lieven</li>
-      <li>Bloodlands by Timothy Snyder</li>
-      <li>The Man Without a Face by Masha Gessen</li>
-      <li>The Lexus and the Olive Tree by Thomas L. Friedman</li>
-      <li>World Order by Henry Kissinger</li>
-      <li>Leadership by Henry Kissinger</li>
-      <li>The Great Escape by Angus Deaton</li>
-      <li>Bobby Kennedy by Chris Matthews</li>
-      <li>War and Peace by Leo Tolstoy</li>
-      <li>1984 by George Orwell</li>
-      <li>Black Earth by Timothy Snyder</li>
-      <li>City of Thieves by David Benioff</li>
-      <li>Anna Karenina by Leo Tolstoy</li>
-      <li>A Gentleman in Moscow by Amor Towles</li>
-      <li>Chip War by Chris Miller</li>
-      <li>Financial Cold War by James A. Fok</li>
-      <li>Barbarians at the Gate by Bryan Burrough and John Helyar</li>
-      <li>The Chukchi Bible by Yuri Rytkheu</li>
-      <li>Mindhunter by John E. Douglas and Mark Olshaker</li>
-      <li>Against the World by Tara Zahra</li>
-      <li>The End of Poverty by Jeffrey Sachs</li>
-      <li>The Ascent of Money by Niall Ferguson</li>
-      <li>Columbine by Dave Cullen</li>
-      <li>How Democracies Die by Steven Levitsky and Daniel Ziblatt</li>
-      <li>The Slynx by Tatyana Tolstaya</li>
-      <li>Generation P by Victor Pelevin</li>
-      <li>What It Takes by Stephen A. Schwarzman</li>
-      <li>The Future Is History by Masha Gessen</li>
-      <li>Opening NATO's Door by Ronald D. Asmus</li>
-      <li>Hadji Murad by Leo Tolstoy</li>
-      <li>From Cold War to Hot Peace by Michael McFaul</li>
-      <li>The Cold War: A New History by John Lewis Gaddis</li>
-      <li>The Ideas That Conquered the World by Michael Mandelbaum</li>
-      <li>The Road to Unfreedom by Timothy Snyder</li>
-      <li>Discipline and Punish by Michel Foucault</li>
-      <li>Realism and Democracy by Elliott Abrams</li>
-      <li>In the Graveyard of Empires by Seth G. Jones</li>
-      <li>The Death of Ivan Ilyich by Leo Tolstoy</li>
-      <li>Crime and Punishment by Fyodor Dostoevsky</li>
-      <li>The Impossible Presidency by Jeremi Suri</li>
-      <li>Playing with Fire by Lawrence O'Donnell</li>
-      <li>Colossus: The Rise and Fall of the American Empire by Niall Ferguson</li>
-      <li>The Age of Surveillance Capitalism by Shoshana Zuboff</li>
-      <li>Against Democracy by Jason Brennan</li>
-      <li>Political Tribes by Amy Chua</li>
-      <li>Taras Bulba by Nikolai Gogol</li>
-      <li>The Power of the Powerless by Václav Havel</li>
+    <ul class="shelves">
+      <li><img src="/covers/east-of-eden.webp" alt="East of Eden by John Steinbeck" title="East of Eden by John Steinbeck"></li>
+      <li><img src="/covers/invisible-man.webp" alt="Invisible Man by Ralph Ellison" title="Invisible Man by Ralph Ellison"></li>
+      <li><img src="/covers/the-tunnel.webp" alt="The Tunnel by Ernesto Sabato" title="The Tunnel by Ernesto Sabato"></li>
+      <li><img src="/covers/the-trial.webp" alt="The Trial by Franz Kafka" title="The Trial by Franz Kafka"></li>
+      <li><img src="/covers/stoner.webp" alt="Stoner by John Williams" title="Stoner by John Williams"></li>
+      <li><img src="/covers/the-unbearable-lightness-of-being.webp" alt="The Unbearable Lightness of Being by Milan Kundera" title="The Unbearable Lightness of Being by Milan Kundera"></li>
+      <li><img src="/covers/madonna-in-a-fur-coat.webp" alt="Madonna in a Fur Coat by Sabahattin Ali" title="Madonna in a Fur Coat by Sabahattin Ali"></li>
+      <li><img src="/covers/the-picture-of-dorian-gray.webp" alt="The Picture of Dorian Gray by Oscar Wilde" title="The Picture of Dorian Gray by Oscar Wilde"></li>
+      <li><img src="/covers/frankenstein.webp" alt="Frankenstein by Mary Shelley" title="Frankenstein by Mary Shelley" loading="lazy"></li>
+      <li><img src="/covers/white-nights.webp" alt="White Nights by Fyodor Dostoevsky" title="White Nights by Fyodor Dostoevsky" loading="lazy"></li>
+      <li><img src="/covers/the-gambler.webp" alt="The Gambler by Fyodor Dostoevsky" title="The Gambler by Fyodor Dostoevsky" loading="lazy"></li>
+      <li><img src="/covers/the-patriarch.webp" alt="The Patriarch by David Nasaw" title="The Patriarch by David Nasaw" loading="lazy"></li>
+      <li><img src="/covers/the-metamorphosis.webp" alt="The Metamorphosis by Franz Kafka" title="The Metamorphosis by Franz Kafka" loading="lazy"></li>
+      <li><img src="/covers/desperate-characters.webp" alt="Desperate Characters by Paula Fox" title="Desperate Characters by Paula Fox" loading="lazy"></li>
+      <li><img src="/covers/the-stranger.webp" alt="The Stranger by Albert Camus" title="The Stranger by Albert Camus" loading="lazy"></li>
+      <li><img src="/covers/the-fall.webp" alt="The Fall by Albert Camus" title="The Fall by Albert Camus" loading="lazy"></li>
+      <li><img src="/covers/the-end-of-tsarist-russia.webp" alt="The End of Tsarist Russia by Dominic Lieven" title="The End of Tsarist Russia by Dominic Lieven" loading="lazy"></li>
+      <li><img src="/covers/bloodlands.webp" alt="Bloodlands by Timothy Snyder" title="Bloodlands by Timothy Snyder" loading="lazy"></li>
+      <li><img src="/covers/the-man-without-a-face.webp" alt="The Man Without a Face by Masha Gessen" title="The Man Without a Face by Masha Gessen" loading="lazy"></li>
+      <li><img src="/covers/the-lexus-and-the-olive-tree.webp" alt="The Lexus and the Olive Tree by Thomas L. Friedman" title="The Lexus and the Olive Tree by Thomas L. Friedman" loading="lazy"></li>
+      <li><img src="/covers/world-order.webp" alt="World Order by Henry Kissinger" title="World Order by Henry Kissinger" loading="lazy"></li>
+      <li><img src="/covers/leadership.webp" alt="Leadership by Henry Kissinger" title="Leadership by Henry Kissinger" loading="lazy"></li>
+      <li><img src="/covers/the-great-escape.webp" alt="The Great Escape by Angus Deaton" title="The Great Escape by Angus Deaton" loading="lazy"></li>
+      <li><img src="/covers/bobby-kennedy.webp" alt="Bobby Kennedy by Chris Matthews" title="Bobby Kennedy by Chris Matthews" loading="lazy"></li>
+      <li><img src="/covers/war-and-peace.webp" alt="War and Peace by Leo Tolstoy" title="War and Peace by Leo Tolstoy" loading="lazy"></li>
+      <li><img src="/covers/1984.webp" alt="1984 by George Orwell" title="1984 by George Orwell" loading="lazy"></li>
+      <li><img src="/covers/black-earth.webp" alt="Black Earth by Timothy Snyder" title="Black Earth by Timothy Snyder" loading="lazy"></li>
+      <li><img src="/covers/city-of-thieves.webp" alt="City of Thieves by David Benioff" title="City of Thieves by David Benioff" loading="lazy"></li>
+      <li><img src="/covers/anna-karenina.webp" alt="Anna Karenina by Leo Tolstoy" title="Anna Karenina by Leo Tolstoy" loading="lazy"></li>
+      <li><img src="/covers/a-gentleman-in-moscow.webp" alt="A Gentleman in Moscow by Amor Towles" title="A Gentleman in Moscow by Amor Towles" loading="lazy"></li>
+      <li><img src="/covers/chip-war.webp" alt="Chip War by Chris Miller" title="Chip War by Chris Miller" loading="lazy"></li>
+      <li><img src="/covers/financial-cold-war.webp" alt="Financial Cold War by James A. Fok" title="Financial Cold War by James A. Fok" loading="lazy"></li>
+      <li><img src="/covers/barbarians-at-the-gate.webp" alt="Barbarians at the Gate by Bryan Burrough and John Helyar" title="Barbarians at the Gate by Bryan Burrough and John Helyar" loading="lazy"></li>
+      <li><img src="/covers/the-chukchi-bible.webp" alt="The Chukchi Bible by Yuri Rytkheu" title="The Chukchi Bible by Yuri Rytkheu" loading="lazy"></li>
+      <li><img src="/covers/mindhunter.webp" alt="Mindhunter by John E. Douglas and Mark Olshaker" title="Mindhunter by John E. Douglas and Mark Olshaker" loading="lazy"></li>
+      <li><img src="/covers/against-the-world.webp" alt="Against the World by Tara Zahra" title="Against the World by Tara Zahra" loading="lazy"></li>
+      <li><img src="/covers/the-end-of-poverty.webp" alt="The End of Poverty by Jeffrey Sachs" title="The End of Poverty by Jeffrey Sachs" loading="lazy"></li>
+      <li><img src="/covers/the-ascent-of-money.webp" alt="The Ascent of Money by Niall Ferguson" title="The Ascent of Money by Niall Ferguson" loading="lazy"></li>
+      <li><img src="/covers/columbine.webp" alt="Columbine by Dave Cullen" title="Columbine by Dave Cullen" loading="lazy"></li>
+      <li><img src="/covers/how-democracies-die.webp" alt="How Democracies Die by Steven Levitsky and Daniel Ziblatt" title="How Democracies Die by Steven Levitsky and Daniel Ziblatt" loading="lazy"></li>
+      <li><img src="/covers/the-slynx.webp" alt="The Slynx by Tatyana Tolstaya" title="The Slynx by Tatyana Tolstaya" loading="lazy"></li>
+      <li><img src="/covers/generation-p.webp" alt="Generation P by Victor Pelevin" title="Generation P by Victor Pelevin" loading="lazy"></li>
+      <li><img src="/covers/what-it-takes.webp" alt="What It Takes by Stephen A. Schwarzman" title="What It Takes by Stephen A. Schwarzman" loading="lazy"></li>
+      <li><img src="/covers/the-future-is-history.webp" alt="The Future Is History by Masha Gessen" title="The Future Is History by Masha Gessen" loading="lazy"></li>
+      <li><img src="/covers/opening-natos-door.webp" alt="Opening NATO's Door by Ronald D. Asmus" title="Opening NATO's Door by Ronald D. Asmus" loading="lazy"></li>
+      <li><img src="/covers/hadji-murad.webp" alt="Hadji Murad by Leo Tolstoy" title="Hadji Murad by Leo Tolstoy" loading="lazy"></li>
+      <li><img src="/covers/from-cold-war-to-hot-peace.webp" alt="From Cold War to Hot Peace by Michael McFaul" title="From Cold War to Hot Peace by Michael McFaul" loading="lazy"></li>
+      <li><img src="/covers/the-cold-war.webp" alt="The Cold War: A New History by John Lewis Gaddis" title="The Cold War: A New History by John Lewis Gaddis" loading="lazy"></li>
+      <li><img src="/covers/the-ideas-that-conquered-the-world.webp" alt="The Ideas That Conquered the World by Michael Mandelbaum" title="The Ideas That Conquered the World by Michael Mandelbaum" loading="lazy"></li>
+      <li><img src="/covers/the-road-to-unfreedom.webp" alt="The Road to Unfreedom by Timothy Snyder" title="The Road to Unfreedom by Timothy Snyder" loading="lazy"></li>
+      <li><img src="/covers/discipline-and-punish.webp" alt="Discipline and Punish by Michel Foucault" title="Discipline and Punish by Michel Foucault" loading="lazy"></li>
+      <li><img src="/covers/realism-and-democracy.webp" alt="Realism and Democracy by Elliott Abrams" title="Realism and Democracy by Elliott Abrams" loading="lazy"></li>
+      <li><img src="/covers/in-the-graveyard-of-empires.webp" alt="In the Graveyard of Empires by Seth G. Jones" title="In the Graveyard of Empires by Seth G. Jones" loading="lazy"></li>
+      <li><img src="/covers/the-death-of-ivan-ilyich.webp" alt="The Death of Ivan Ilyich by Leo Tolstoy" title="The Death of Ivan Ilyich by Leo Tolstoy" loading="lazy"></li>
+      <li><img src="/covers/crime-and-punishment.webp" alt="Crime and Punishment by Fyodor Dostoevsky" title="Crime and Punishment by Fyodor Dostoevsky" loading="lazy"></li>
+      <li><img src="/covers/the-impossible-presidency.webp" alt="The Impossible Presidency by Jeremi Suri" title="The Impossible Presidency by Jeremi Suri" loading="lazy"></li>
+      <li><img src="/covers/playing-with-fire.webp" alt="Playing with Fire by Lawrence O'Donnell" title="Playing with Fire by Lawrence O'Donnell" loading="lazy"></li>
+      <li><img src="/covers/colossus.webp" alt="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" title="Colossus: The Rise and Fall of the American Empire by Niall Ferguson" loading="lazy"></li>
+      <li><img src="/covers/the-age-of-surveillance-capitalism.webp" alt="The Age of Surveillance Capitalism by Shoshana Zuboff" title="The Age of Surveillance Capitalism by Shoshana Zuboff" loading="lazy"></li>
+      <li><img src="/covers/against-democracy.webp" alt="Against Democracy by Jason Brennan" title="Against Democracy by Jason Brennan" loading="lazy"></li>
+      <li><img src="/covers/political-tribes.webp" alt="Political Tribes by Amy Chua" title="Political Tribes by Amy Chua" loading="lazy"></li>
+      <li><img src="/covers/taras-bulba.webp" alt="Taras Bulba by Nikolai Gogol" title="Taras Bulba by Nikolai Gogol" loading="lazy"></li>
+      <li><img src="/covers/the-power-of-the-powerless.webp" alt="The Power of the Powerless by Václav Havel" title="The Power of the Powerless by Václav Havel" loading="lazy"></li>
     </ul>
   </div>
-
 </body>
 </html>
