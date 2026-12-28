@@ -7,25 +7,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    #center-content { width: 100%; --wheel: min(94vw, 67vh, 560px); }
-    #name { display: inline-block; margin-bottom: min(3vh, 28px); font-size: min(14vw, 18vh, 168px); line-height: 1; }
-    nav { width: var(--wheel); margin: auto; }
-    svg { display: block; width: 100%; --highlight: var(--accent-color, #ffb344); }
-    svg a { cursor: pointer; }
-    .slice { fill: #1c1d1f; stroke: black; stroke-width: 5; }
-    .rim { fill: none; stroke: #55575b; stroke-width: 5; }
-    svg a { color: #f5f5f5; outline: none; }
-    svg a:is(:hover, :focus-visible, :active) .slice { fill: var(--highlight); fill: color-mix(in srgb, var(--highlight) 85%, white); }
-    svg a:is(:hover, :focus-visible, :active) .rim { stroke: var(--highlight); }
-    svg a:is(:hover, :focus-visible, :active) { color: black; }
-    .label { font: 24px monospace; fill: currentColor; text-anchor: middle; pointer-events: none; }
-    .icon { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-    .hub { fill: #ddd; transition: transform .2s ease; }
-    svg:has(a:is(:hover, :focus-visible, :active)) .hub { fill: var(--highlight); }
-    @media (prefers-reduced-motion: reduce) { #name, .hub { transition: none; } }
-    @supports (height: 1svh) {
-      #center-content { --wheel: min(94vw, 67svh, 560px); }
-      #name { font-size: min(14vw, 18svh, 168px); }
+    #center-content { width: 100%; }
+    #name {
+      font-size: min(14vw, 18vh, 168px);
+      line-height: 1;
+      margin-bottom: clamp(16px, 4vh, 44px);
+    }
+    nav {
+      width: min(81vw, 54vh, 380px);
+      width: min(81vw, 54svh, 380px);
+      margin: auto;
+    }
+    svg { display: block; width: 100%; overflow: visible; }
+    nav a { cursor: pointer; outline: none; color: #dedede; }
+    .slice {
+      fill: #070707;
+      stroke: #494949;
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+    .label {
+      text-anchor: middle;
+      font: 23px monospace;
+      fill: currentColor;
+      pointer-events: none;
+    }
+    .edge { stroke: currentColor; fill: none; stroke-width: 3; opacity: 0; }
+    nav a:is(:hover, :focus-visible, :active) { color: white; }
+    nav a:is(:hover, :focus-visible, :active) .slice { fill: #202020; }
+    nav a:is(:hover, :focus-visible, :active) .edge { opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .slice, .edge { transition: fill 150ms, opacity 150ms; }
+    }
+    @media (max-width: 480px) {
+      .label { font-size: 26px; }
     }
   </style>
 </head>
@@ -34,78 +49,53 @@
   <main id="center-content">
     <div id="name">Vinnitchouk</div>
     <nav aria-label="Main">
-      <svg viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="-301 -301 602 602" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <path id="segment" d="M-177.51 -244.32 A302 302 0 0 1 177.51 -244.32 L62.31 -85.76 A106 106 0 0 0 -62.31 -85.76Z"/>
-          <path id="edge" d="M-179 -253 A310 310 0 0 1 179 -253"/>
+          <path id="segment" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705 L52.901 -72.812 A90 90 0 0 0 -52.901 -72.812Z"/>
+          <path id="arc" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705"/>
         </defs>
-        <circle r="96" fill="none" stroke="#575757" stroke-width="2"/>
-        <circle r="83" fill="none" stroke="#888" stroke-width="5" stroke-dasharray="1.5 8.93"/>
-        <g class="hub">
-          <path d="M0 -72 L-9 -55 H9Z"/>
-          <circle r="6"/>
-        </g>
         <a href="about.html" aria-label="About">
           <g transform="rotate(0)">
             <use href="#segment" class="slice"/>
-            <use href="#edge" class="rim"/>
+            <use href="#arc" class="edge"/>
           </g>
-          <g class="label" transform="translate(0 -209)">
-            <g class="icon" transform="translate(0 -15)"><circle cy="-12" r="12"/><path d="M-23 23v-5q0-15 23-15t23 15v5Z"/></g>
-            <text y="43">About</text>
-          </g>
+          <text class="label" x="0" y="-187">About</text>
         </a>
         <a href="thoughts.html" aria-label="Thoughts">
           <g transform="rotate(72)">
             <use href="#segment" class="slice"/>
-            <use href="#edge" class="rim"/>
+            <use href="#arc" class="edge"/>
           </g>
-          <g class="label" transform="translate(199 -65)">
-            <g class="icon" transform="translate(0 -15)"><path d="M-26-20H26V13H-7L-21 25V13H-26Z M-15-8H15 M-15 2H5"/></g>
-            <text y="43">Thoughts</text>
-          </g>
+          <text class="label" x="185" y="-53">Thoughts</text>
         </a>
         <a href="books.html" aria-label="Books">
           <g transform="rotate(144)">
             <use href="#segment" class="slice"/>
-            <use href="#edge" class="rim"/>
+            <use href="#arc" class="edge"/>
           </g>
-          <g class="label" transform="translate(123 169)">
-            <g class="icon" transform="translate(0 -15)"><path d="M0-16Q-11-24-27-20V17Q-12 13 0 21Q12 13 27 17V-20Q11-24 0-16V21"/></g>
-            <text y="43">Books</text>
-          </g>
+          <text class="label" x="118" y="171">Books</text>
         </a>
         <a href="art.html" aria-label="Art">
           <g transform="rotate(216)">
             <use href="#segment" class="slice"/>
-            <use href="#edge" class="rim"/>
+            <use href="#arc" class="edge"/>
           </g>
-          <g class="label" transform="translate(-123 169)">
-            <g class="icon" transform="translate(0 -15)"><rect x="-26" y="-21" width="52" height="42" rx="2"/><circle cx="10" cy="-8" r="5"/><path d="M-25 12L-10-5 4 11 12 4 26 18"/></g>
-            <text y="43">Art</text>
-          </g>
+          <text class="label" x="-118" y="171">Art</text>
         </a>
         <a href="inspirations.html" aria-label="Humans that Inspire Me">
           <g transform="rotate(288)">
             <use href="#segment" class="slice"/>
-            <use href="#edge" class="rim"/>
+            <use href="#arc" class="edge"/>
           </g>
-          <g class="label" transform="translate(-199 -65)">
-            <g class="icon" transform="translate(0 -26)"><circle cy="-13" r="9"/><path d="M-16 21V15Q-16 1 0 1T16 15V21Z M-20-15a8 8 0 1 0 0 16M-21 7Q-30 7-30 19H-23 M20-15a8 8 0 1 1 0 16M21 7Q30 7 30 19H23"/></g>
-            <text y="27" style="font-size:22px"><tspan x="0">Humans that</tspan><tspan x="0" dy="26">Inspire Me</tspan></text>
-          </g>
+          <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.25em">Inspire Me</tspan></text>
         </a>
       </svg>
     </nav>
   </main>
   <script src="script.js"></script>
   <script>
-    const hub = document.querySelector('.hub');
     const links = [...document.querySelectorAll('nav a')];
     links.forEach((link, i) => {
-      const point = () => { hub.style.transform = 'rotate(' + (360 * i / links.length) + 'deg)'; };
-      link.addEventListener('pointerenter', point);
-      link.addEventListener('focus', point);
       link.addEventListener('keydown', event => {
         const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
         if (!direction) return;
