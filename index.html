@@ -23,6 +23,7 @@
     }
     #center-content::before { content: ""; flex: 2; }
     #name {
+      color: var(--accent, white);
       font-size: var(--title);
       line-height: 1;
       margin: 0;
@@ -38,30 +39,35 @@
       transform: translateY(calc(var(--title) * -0.094));
     }
     svg { display: block; width: 100%; overflow: visible; }
-    nav a { cursor: pointer; outline: none; color: #dedede; }
+    nav a { cursor: pointer; outline: none; color: var(--accent, white); }
     .slice {
       fill: #070707;
-      stroke: #494949;
+      stroke: var(--accent, white);
+      stroke-opacity: 0.32;
       stroke-width: 1.5;
       vector-effect: non-scaling-stroke;
     }
     .label {
       text-anchor: middle;
-      font: 23px monospace;
-      fill: currentColor;
+      font: 32px 'Bebas Neue', sans-serif;
+      letter-spacing: 0.035em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
       pointer-events: none;
     }
     .edge { stroke: currentColor; fill: none; stroke-width: 3; opacity: 0; }
-    nav a:is(.selected, :active) { color: white; }
-    nav a:is(.selected, :active) .slice { fill: #202020; }
+    nav a:is(.selected, :active) .label { stroke-width: 2; }
+    nav a:is(.selected, :active) .slice { fill: color-mix(in srgb, var(--accent, white) 13%, black); }
     nav a:is(.selected, :active) .edge { opacity: 1; }
-    nav a:focus-visible .slice { stroke: white; stroke-width: 3; }
+    nav a:focus-visible .slice { stroke-opacity: 1; stroke-width: 3; }
     @media (prefers-reduced-motion: no-preference) {
       #pointer { transition: transform 160ms ease-out; }
-      .slice, .edge { transition: fill 150ms, opacity 150ms; }
+      .slice, .edge { transition: opacity 150ms; }
     }
     @media (max-width: 480px) {
-      .label { font-size: 26px; }
+      .label { stroke-width: 1.9; }
     }
   </style>
 </head>
@@ -76,7 +82,7 @@
             <path id="segment" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705 L52.901 -72.812 A90 90 0 0 0 -52.901 -72.812Z"/>
             <path id="arc" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705"/>
           </defs>
-          <path id="pointer" d="M0 -70 L-10 -51 H10Z" fill="#eee"/>
+          <path id="pointer" d="M0 -70 L-10 -51 H10Z" fill="var(--accent, white)"/>
           <a href="about.html" aria-label="About">
             <g transform="rotate(0)">
               <use href="#segment" class="slice"/>
@@ -110,12 +116,12 @@
               <use href="#segment" class="slice"/>
               <use href="#arc" class="edge"/>
             </g>
-            <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.25em">Inspire Me</tspan></text>
+            <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.05em">Inspire Me</tspan></text>
           </a>
         </svg>
       </nav>
     </div>
   </main>
-  <script src="script.js?v=click-anywhere"></script>
+  <script src="script.js?v=wheel-color"></script>
 </body>
 </html>

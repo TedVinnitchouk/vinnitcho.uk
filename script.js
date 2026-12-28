@@ -1,4 +1,4 @@
-const nameEl = document.getElementById('name');
+const home = document.getElementById('center-content');
 const wheel = document.querySelector('nav svg');
 const links = [...wheel.querySelectorAll('a')];
 const pointer = document.getElementById('pointer');
@@ -8,7 +8,7 @@ let selected;
 
 function updateOutline() {
   const y = Math.max(0, window.scrollY);
-  nameEl.style.color = y ? 'hsl(' + (y % 360) + ', 100%, 65%)' : 'white';
+  home.style.setProperty('--accent', y ? 'hsl(' + (y % 360) + ', 100%, 65%)' : 'white');
 }
 window.addEventListener('scroll', updateOutline, { passive: true });
 updateOutline();
