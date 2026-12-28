@@ -37,6 +37,7 @@
     nav a:is(:hover, :focus-visible, :active) .slice { fill: #202020; }
     nav a:is(:hover, :focus-visible, :active) .edge { opacity: 1; }
     @media (prefers-reduced-motion: no-preference) {
+      #pointer { transition: transform 160ms ease-out; }
       .slice, .edge { transition: fill 150ms, opacity 150ms; }
     }
     @media (max-width: 480px) {
@@ -54,6 +55,7 @@
           <path id="segment" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705 L52.901 -72.812 A90 90 0 0 0 -52.901 -72.812Z"/>
           <path id="arc" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705"/>
         </defs>
+        <path id="pointer" d="M0 -70 L-10 -51 H10Z" fill="#eee"/>
         <a href="about.html" aria-label="About">
           <g transform="rotate(0)">
             <use href="#segment" class="slice"/>
@@ -95,7 +97,16 @@
   <script src="script.js"></script>
   <script>
     const links = [...document.querySelectorAll('nav a')];
+    const pointer = document.getElementById('pointer');
+    let pointerAngle = 0;
     links.forEach((link, i) => {
+      const point = () => {
+        const target = 360 * i / links.length;
+        pointerAngle += target - pointerAngle - 360 * Math.round((target - pointerAngle) / 360);
+        pointer.style.transform = 'rotate(' + pointerAngle + 'deg)';
+      };
+      link.addEventListener('pointerenter', point);
+      link.addEventListener('focus', point);
       link.addEventListener('keydown', event => {
         const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
         if (!direction) return;
