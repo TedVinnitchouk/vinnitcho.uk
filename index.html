@@ -14,22 +14,28 @@
       align-items: center;
       width: 100%;
       height: 100vh;
-      height: 100svh;
+      height: 100dvh;
+      --wheel: min(81vw, 54vh, 380px);
+      --title: min(21vw, 24vh, 240px);
     }
-    #center-content::before, #center-content::after { content: ""; flex: 1; }
-    #center-content::before { flex: 2; }
+    @supports (height: 1svh) {
+      #center-content { --wheel: min(81vw, 54svh, 380px); --title: min(21vw, 24svh, 240px); }
+    }
+    #center-content::before { content: ""; flex: 2; }
     #name {
-      font-size: min(21vw, 24vh, 240px);
-      font-size: min(21vw, 24svh, 240px);
+      font-size: var(--title);
       line-height: 1;
-      margin-bottom: clamp(10px, 2vh, 24px);
+      margin: 0;
+    }
+    .wheel-space {
+      display: grid;
+      place-items: center;
+      flex: 1 0 calc(var(--wheel) + clamp(10px, 2vh, 24px));
     }
     nav {
-      width: min(81vw, 54vh, 380px);
-      width: min(81vw, 54svh, 380px);
-      margin: 0;
-      transform: scale(0.8);
-      transform-origin: top center;
+      width: calc(var(--wheel) * 0.8);
+      /* Center from the visible baseline, excluding the space below the capitals. */
+      transform: translateY(calc(var(--title) * -0.094));
     }
     svg { display: block; width: 100%; overflow: visible; }
     nav a { cursor: pointer; outline: none; color: #dedede; }
@@ -63,50 +69,52 @@
   <div id="scroll-area"></div>
   <main id="center-content">
     <div id="name">Vinnitchouk</div>
-    <nav aria-label="Main">
-      <svg viewBox="-301 -301 602 602" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <path id="segment" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705 L52.901 -72.812 A90 90 0 0 0 -52.901 -72.812Z"/>
-          <path id="arc" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705"/>
-        </defs>
-        <path id="pointer" d="M0 -70 L-10 -51 H10Z" fill="#eee"/>
-        <a href="about.html" aria-label="About">
-          <g transform="rotate(0)">
-            <use href="#segment" class="slice"/>
-            <use href="#arc" class="edge"/>
-          </g>
-          <text class="label" x="0" y="-187">About</text>
-        </a>
-        <a href="thoughts.html" aria-label="Thoughts">
-          <g transform="rotate(72)">
-            <use href="#segment" class="slice"/>
-            <use href="#arc" class="edge"/>
-          </g>
-          <text class="label" x="185" y="-53">Thoughts</text>
-        </a>
-        <a href="books.html" aria-label="Books">
-          <g transform="rotate(144)">
-            <use href="#segment" class="slice"/>
-            <use href="#arc" class="edge"/>
-          </g>
-          <text class="label" x="118" y="171">Books</text>
-        </a>
-        <a href="art.html" aria-label="Art">
-          <g transform="rotate(216)">
-            <use href="#segment" class="slice"/>
-            <use href="#arc" class="edge"/>
-          </g>
-          <text class="label" x="-118" y="171">Art</text>
-        </a>
-        <a href="inspirations.html" aria-label="Humans that Inspire Me">
-          <g transform="rotate(288)">
-            <use href="#segment" class="slice"/>
-            <use href="#arc" class="edge"/>
-          </g>
-          <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.25em">Inspire Me</tspan></text>
-        </a>
-      </svg>
-    </nav>
+    <div class="wheel-space">
+      <nav aria-label="Main">
+        <svg viewBox="-301 -301 602 602" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="segment" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705 L52.901 -72.812 A90 90 0 0 0 -52.901 -72.812Z"/>
+            <path id="arc" d="M-176.336 -242.705 A300 300 0 0 1 176.336 -242.705"/>
+          </defs>
+          <path id="pointer" d="M0 -70 L-10 -51 H10Z" fill="#eee"/>
+          <a href="about.html" aria-label="About">
+            <g transform="rotate(0)">
+              <use href="#segment" class="slice"/>
+              <use href="#arc" class="edge"/>
+            </g>
+            <text class="label" x="0" y="-187">About</text>
+          </a>
+          <a href="thoughts.html" aria-label="Thoughts">
+            <g transform="rotate(72)">
+              <use href="#segment" class="slice"/>
+              <use href="#arc" class="edge"/>
+            </g>
+            <text class="label" x="185" y="-53">Thoughts</text>
+          </a>
+          <a href="books.html" aria-label="Books">
+            <g transform="rotate(144)">
+              <use href="#segment" class="slice"/>
+              <use href="#arc" class="edge"/>
+            </g>
+            <text class="label" x="118" y="171">Books</text>
+          </a>
+          <a href="art.html" aria-label="Art">
+            <g transform="rotate(216)">
+              <use href="#segment" class="slice"/>
+              <use href="#arc" class="edge"/>
+            </g>
+            <text class="label" x="-118" y="171">Art</text>
+          </a>
+          <a href="inspirations.html" aria-label="Humans that Inspire Me">
+            <g transform="rotate(288)">
+              <use href="#segment" class="slice"/>
+              <use href="#arc" class="edge"/>
+            </g>
+            <text class="label" x="-185" y="-69"><tspan>Humans that</tspan><tspan x="-185" dy="1.25em">Inspire Me</tspan></text>
+          </a>
+        </svg>
+      </nav>
+    </div>
   </main>
   <script src="script.js?v=click-anywhere"></script>
 </body>
