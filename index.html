@@ -8,16 +8,26 @@
   <link rel="stylesheet" href="style.css?v=outline">
   <style>
     body { cursor: pointer; }
-    #center-content { width: 100%; }
+    #center-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+    }
+    #center-content::before, #center-content::after { content: ""; flex: 1; }
+    #center-content::before { flex: 2; }
     #name {
-      font-size: min(14vw, 18vh, 168px);
+      font-size: min(21vw, 24vh, 240px);
+      font-size: min(21vw, 24svh, 240px);
       line-height: 1;
-      margin-bottom: clamp(16px, 4vh, 44px);
+      margin-bottom: clamp(10px, 2vh, 24px);
     }
     nav {
       width: min(81vw, 54vh, 380px);
       width: min(81vw, 54svh, 380px);
-      margin: auto;
+      margin: 0;
     }
     svg { display: block; width: 100%; overflow: visible; }
     nav a { cursor: pointer; outline: none; color: #dedede; }
