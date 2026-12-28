@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art – Vinnitchouk</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .pair {
+      display: grid;
+      gap: 24px;
+      margin-top: 48px;
+    }
+    figure { margin: 0; min-width: 0; }
+    figure a { display: block; cursor: zoom-in; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+    figcaption span { display: block; color: #aaa; font-size: 13px; }
+    dialog { padding: 0; border: 0; background: transparent; }
+    dialog::backdrop { background: rgb(0 0 0 / 96%); }
+    dialog button { display: block; padding: 0; border: none; background: none; cursor: zoom-out; }
+    dialog img { display: block; max-width: 94vw; max-height: 90dvh; }
+    @media (max-width: 600px) {
+      #page-container { margin: 20px auto; }
+      .pair { display: block; margin-top: 36px; }
+      figure + figure { margin-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="page-container">
+    <a class="back-link" href="/index.html">← back</a>
+    <h1 class="page-title">Art</h1>
+    <p class="page-text">A few paintings I’m fond of.</p>
+
+    <div class="pair" style="grid-template-columns: 0.9969fr 1.2369fr">
+      <figure>
+        <a href="/art/the-kiss.webp">
+          <img src="/art/the-kiss.webp" width="1280" height="1284" alt="The Kiss by Gustav Klimt">
+        </a>
+        <figcaption>The Kiss<span>Gustav Klimt, 1908–09</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/art/self-portrait.webp">
+          <img src="/art/self-portrait.webp" width="992" height="802" alt="Self-Portrait with Chinese Lantern Plant by Egon Schiele">
+        </a>
+        <figcaption>Self-Portrait with Chinese Lantern Plant<span>Egon Schiele, 1912</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair" style="grid-template-columns: 1.4144fr 1.3843fr">
+      <figure>
+        <a href="/art/potato-eaters.webp">
+          <img src="/art/potato-eaters.webp" width="1280" height="905" alt="The Potato Eaters by Vincent van Gogh" loading="lazy">
+        </a>
+        <figcaption>The Potato Eaters<span>Vincent van Gogh, 1885</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/art/persistence-of-memory.webp">
+          <img src="/art/persistence-of-memory.webp" width="371" height="268" alt="The Persistence of Memory by Salvador Dalí" loading="lazy">
+        </a>
+        <figcaption>The Persistence of Memory<span>Salvador Dalí, 1931</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="/art/nighthawks.webp">
+          <img src="/art/nighthawks.webp" width="1280" height="698" alt="Nighthawks by Edward Hopper" loading="lazy">
+        </a>
+        <figcaption>Nighthawks<span>Edward Hopper, 1942</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair" style="grid-template-columns: 1.3333fr 1.4398fr">
+      <figure>
+        <a href="/art/normandy-train.webp">
+          <img src="/art/normandy-train.webp" width="1280" height="960" alt="Arrival of the Normandy Train, Gare Saint-Lazare by Claude Monet" loading="lazy">
+        </a>
+        <figcaption>Arrival of the Normandy Train, Gare Saint-Lazare<span>Claude Monet, 1877</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/art/evening-on-karl-johan.webp">
+          <img src="/art/evening-on-karl-johan.webp" width="1280" height="889" alt="Evening on Karl Johan by Edvard Munch" loading="lazy">
+        </a>
+        <figcaption>Evening on Karl Johan<span>Edvard Munch, 1892</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="/art/the-subway.webp">
+          <img src="/art/the-subway.webp" width="843" height="427" alt="The Subway by George Tooker" loading="lazy">
+        </a>
+        <figcaption>The Subway<span>George Tooker, 1950</span></figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <dialog aria-label="Enlarged painting">
+    <button aria-label="Close painting"><img alt=""></button>
+  </dialog>
+  <script>
+    const viewer = document.querySelector('dialog');
+    const painting = viewer.querySelector('img');
+    document.querySelectorAll('figure a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        painting.src = link.href;
+        painting.alt = link.querySelector('img').alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', () => viewer.close());
+  </script>
+</body>
+</html>
