@@ -52,9 +52,9 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 31vh;
-      height: 31dvh;
-      pointer-events: none;
+      height: 25vh;
+      height: 25dvh;
+      touch-action: pan-y pinch-zoom;
     }
     @media (max-width: 600px) {
       #name { stroke-width: 17; }
@@ -66,7 +66,7 @@
     @media (max-height: 500px) {
       .masthead { max-width: 161svh; }
       nav { margin-top: 0; }
-      canvas { height: 25dvh; }
+      canvas { height: 22dvh; }
     }
   </style>
 </head>
@@ -96,6 +96,6 @@
     </div>
   </main>
   <canvas aria-hidden="true"></canvas>
-  <script src="script.js?v=binary-wave"></script>
+  <script src="script.js?v=breaker"></script>
 </body>
 </html>
