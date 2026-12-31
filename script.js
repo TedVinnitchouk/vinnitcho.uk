@@ -2,6 +2,8 @@ const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const cursor = { active: false, x: 0, y: 0 };
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%&*+=?<>[]{}~^|:;/';
+const seed = Math.random() * 1000;
 const tau = Math.PI * 2;
 let width, height, step, period, rows;
 let time = 0, lastFrame = 0, frame, accent = 'white';
@@ -22,18 +24,18 @@ function resize() {
   draw();
 }
 
-// Each digit stays on the same strand while waves travel through the grid.
+// Each character stays on the same strand while waves travel through the grid.
 function draw() {
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = accent;
-  const radius = Math.min(width * 0.32, period * 0.24);
+  const radius = Math.min(width * 0.42, period * 0.33);
   for (let row = rows; row >= 0; row--) {
     const depth = row / rows;
     const size = step * (0.92 + 0.23 * depth);
     const spacing = width < 600 ? step * 1.07 : size * 0.95;
     const count = Math.ceil((width / 2 + period * 0.1) / spacing);
     ctx.font = size + 'px monospace';
-    ctx.globalAlpha = 0.94 - depth * 0.82;
+    const opacity = 0.94 - depth * 0.82;
     for (let col = -count; col <= count; col++) {
       const anchor = width / 2 + col * spacing;
       const u = anchor / period * tau;
@@ -45,15 +47,21 @@ function draw() {
       const lift = (1 + Math.cos(theta)) / 2;
       const position = anchor + period * 0.048 * lift;
       const distance = (position - focusX) / radius;
-      const influence = pull * Math.exp(-distance * distance * 1.8);
-      const x = position - influence * distance * radius * 0.22;
+      const influence = pull * Math.exp(-distance * distance * 2.2);
+      const x = position + influence * distance * radius * 0.36;
       const level = 0.74 + depth * 0.99 - (0.46 - depth * 0.18) * lift
         - 0.095 * swell - 0.048 * Math.sin(2 * phase - time * 0.53);
-      const wake = (focusY - 0.55) * 0.27 + 0.065 * Math.sin(distance * 4 - time * 2.5);
-      const y = height * (level + influence * wake * Math.min(1, level * 3));
+      // Raise the surface toward the pointer and send smaller ripples out on both sides.
+      const ripple = Math.sin(Math.hypot(distance, 0.09) * 12 - time * 5 - depth * 1.2);
+      const wake = (focusY - 0.68) * 0.56 - 0.11 + ripple * 0.15;
+      const displacement = influence * wake;
+      const y = height * (level + displacement * (displacement < 0
+        ? level / (level - displacement + 0.025) : 1));
       if (y > height + size || x < -size || x > width + size) continue;
-      const bit = Math.sin(col * 78.233 + row * 39.41) * 43758.5453;
-      ctx.fillText(bit - Math.floor(bit) < 0.5 ? '1' : '0', x, y);
+      ctx.globalAlpha = opacity + influence * (1 - opacity) * 0.84;
+      const hash = Math.sin(col * 78.233 + row * 39.41 + seed) * 43758.5453;
+      const glyph = alphabet[Math.floor((hash - Math.floor(hash)) * alphabet.length)];
+      ctx.fillText(glyph, x, y);
     }
   }
 }
@@ -62,10 +70,10 @@ function animate(now) {
   const dt = Math.min(50, now - lastFrame) / 1000;
   lastFrame = now;
   time += dt;
-  const ease = 1 - Math.exp(-9 * dt);
+  const ease = 1 - Math.exp(-14 * dt);
   focusX += (cursor.x - focusX) * ease;
   focusY += (cursor.y - focusY) * ease;
-  pull += (Number(cursor.active) - pull) * ease;
+  pull += (Number(cursor.active) - pull) * (cursor.active ? ease : 1 - Math.exp(-5 * dt));
   draw();
   frame = requestAnimationFrame(animate);
 }
