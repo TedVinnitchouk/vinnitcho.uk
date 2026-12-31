@@ -1,67 +1,70 @@
-const home = document.getElementById('center-content');
-const wheel = document.querySelector('nav svg');
-const links = [...wheel.querySelectorAll('a')];
-const pointer = document.getElementById('pointer');
-const step = 360 / links.length;
-let angle = 0;
-let selected;
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let width, height, step, time = 0, lastFrame = 0, frame;
+let accent = 'white';
 
-function updateOutline() {
-  const y = Math.max(0, window.scrollY);
-  home.style.setProperty('--accent', y ? 'hsl(' + (y % 360) + ', 100%, 65%)' : 'white');
-}
-window.addEventListener('scroll', updateOutline, { passive: true });
-updateOutline();
-
-function select(index) {
-  if (selected === links[index]) return;
-  selected?.classList.remove('selected');
-  selected = links[index];
-  selected.classList.add('selected');
-  const delta = index * step - angle;
-  angle += delta - 360 * Math.round(delta / 360);
-  pointer.style.transform = 'rotate(' + angle + 'deg)';
+function resize() {
+  const ratio = Math.min(devicePixelRatio, 2);
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  step = Math.max(11, Math.min(16, width / 108));
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  draw();
 }
 
-// Use the direction from the wheel's center, even beyond its outer edge.
-function selectAt(event) {
-  const rect = wheel.getBoundingClientRect();
-  const x = event.clientX - rect.left - rect.width / 2;
-  const y = event.clientY - rect.top - rect.height / 2;
-  if (Math.hypot(x, y) < 3) {
-    if (!selected) select(0);
-    return;
-  }
-  const degrees = Math.atan2(x, -y) * 180 / Math.PI;
-  select(Math.round((degrees + 360) / step) % links.length);
-}
-
-window.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'touch') selectAt(event);
-});
-
-document.addEventListener('click', event => {
-  // Leave normal link clicks and keyboard activation to the browser.
-  if (event.defaultPrevented || event.button !== 0 || event.target.closest('a')) return;
-  if (!selected || event.pointerType === 'touch') selectAt(event);
-  window.location.assign(selected.getAttribute('href'));
-});
-
-links.forEach((link, i) => {
-  link.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch') select(i);
-  });
-  link.addEventListener('pointercancel', () => {
-    if (selected === link) {
-      link.classList.remove('selected');
-      selected = null;
+function draw() {
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = accent;
+  const rows = Math.max(7, Math.round(height / (step * 1.55)));
+  for (let row = 0; row <= rows; row++) {
+    const depth = row / rows;
+    const spacing = step * (0.84 + depth * 0.45);
+    ctx.font = spacing + 'px monospace';
+    ctx.globalAlpha = 0.83 - 0.72 * depth;
+    const center = width / 2;
+    const columns = Math.ceil(center / spacing);
+    for (let col = -columns; col <= columns; col++) {
+      const x = center + col * spacing;
+      const phase = x / width * 8.5 - time + 1.35 * depth;
+      const ripple = 0.17 * Math.sin(phase) + 0.075 * Math.sin(phase * 1.83 + time * 0.6);
+      const y = height * (0.32 + depth * 0.94 + ripple * (1 - 0.2 * depth));
+      if (y > height + spacing) continue;
+      const bit = Math.sin(col * 78.233 + row * 39.41) * 43758.5453;
+      ctx.fillText(bit - Math.floor(bit) < 0.5 ? '1' : '0', x, y);
     }
-  });
-  link.addEventListener('focus', () => select(i));
-  link.addEventListener('keydown', event => {
-    const direction = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
-    if (!direction) return;
-    event.preventDefault();
-    links[(i + direction + links.length) % links.length].focus();
-  });
-});
+  }
+}
+
+function animate(now) {
+  if (now - lastFrame >= 1000 / 30) {
+    time += Math.min(now - lastFrame, 80) * 0.00048;
+    lastFrame = now;
+    draw();
+  }
+  frame = requestAnimationFrame(animate);
+}
+
+function motion() {
+  cancelAnimationFrame(frame);
+  if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(animate);
+}
+
+function updateColor() {
+  const y = Math.max(0, window.scrollY);
+  accent = y ? 'hsl(' + (y % 360) + ', 100%, 65%)' : 'white';
+  document.body.style.color = accent;
+  if (reduced.matches) draw();
+}
+
+resize();
+updateColor();
+motion();
+window.addEventListener('scroll', updateColor, { passive: true });
+new ResizeObserver(resize).observe(canvas);
+reduced.addEventListener('change', motion);
+document.addEventListener('visibilitychange', motion);
