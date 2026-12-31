@@ -42,18 +42,18 @@
       min-height: 44px;
       align-items: center;
       color: inherit;
-      text-decoration: none;
+      text-decoration: underline;
       text-underline-offset: 0.35em;
     }
-    a:hover, a:focus-visible { text-decoration: underline; }
+    a:hover, a:focus-visible { text-decoration-thickness: 2px; }
     .short { display: none; }
     canvas {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 25vh;
-      height: 25dvh;
+      height: 35vh;
+      height: min(35dvh, calc(37dvh - 36px));
       touch-action: pan-y pinch-zoom;
     }
     @media (max-width: 600px) {
@@ -66,7 +66,7 @@
     @media (max-height: 500px) {
       .masthead { max-width: 161svh; }
       nav { margin-top: 0; }
-      canvas { height: 22dvh; }
+      canvas { height: min(29dvh, calc(40dvh - 32px)); }
     }
   </style>
 </head>
@@ -96,6 +96,6 @@
     </div>
   </main>
   <canvas aria-hidden="true"></canvas>
-  <script src="script.js?v=breaker"></script>
+  <script src="script.js?v=crashing-surf"></script>
 </body>
 </html>

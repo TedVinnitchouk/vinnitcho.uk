@@ -10,7 +10,7 @@ function resize() {
   width = canvas.clientWidth;
   height = canvas.clientHeight;
   step = Math.max(8, Math.min(13, height / 17, width / 92));
-  period = Math.min(width * 1.1, Math.max(width * 0.57, height * 3.4));
+  period = Math.min(width * 1.1, Math.max(width * 0.57, height * 2.65));
   crest = width * 0.62;
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
@@ -54,6 +54,26 @@ function trace(points, spacing, row, rowFade) {
   }
 }
 
+function ramp(value) {
+  const t = Math.min(1, Math.max(0, value));
+  return t*t*(3 - 2*t);
+}
+
+// Digits leave the impact point on staggered arcs and fall back into the water.
+function spray(x, base, age) {
+  if (age < 0 || age > 1.45) return;
+  ctx.font = step + 'px monospace';
+  for (let n = 0; n < 58; n++) {
+    const t = (age - (n * 0.137 % 0.22)) / (0.6 + (n * 0.317 % 0.6));
+    if (t <= 0 || t >= 1) continue;
+    const dx = (n * 0.618 % 1 - 0.5) * Math.min(period * 0.48, height * 1.6);
+    const arc = 4*t*(1-t);
+    const dy = height * (0.08 + 0.4 * ((Math.sin(n * 91.31) + 1) / 2));
+    ctx.globalAlpha = (1-t*t) * 0.92;
+    ctx.fillText(n % 2 ? '1' : '0', x + dx*t, base - arc*dy);
+  }
+}
+
 function draw() {
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = accent;
@@ -64,32 +84,46 @@ function draw() {
     ctx.font = size + 'px monospace';
     const offset = crest - depth * Math.min(height * 0.56, period * 0.15);
     const base = height * (0.81 + depth * 0.77);
-    const rise = height * (0.58 + 0.05 * Math.sin(time * 1.8) +
-      pull * (0.12 - 0.38 * cursor.y / height));
-    const top = base - rise;
-    const radius = Math.min(period * 0.19, rise * 0.68) * (1 - depth * 0.48);
-    const lip = radius * (1 + 0.12 * Math.sin(time * 2.2));
-    for (let x = offset - Math.floor(offset / period + 0.5) * period; x < width + period/2; x += period) {
+    const first = -Math.floor(offset / period + 0.5);
+    for (let wave = first; offset + wave*period < width + period/2; wave++) {
+      const x = offset + wave * period;
+      // Neighbouring breakers collapse half a cycle apart.
+      const phase = (time + 2.3 * Math.abs(wave % 2)) % 4.6;
+      const fall = ramp((phase - 1.15) / 0.75);
+      const rebuild = ramp((phase - 2.45) / 2.15);
+      const curl = fall * (1 - rebuild);
+      const collapse = ramp((phase - 1.69) / 0.96) * (1 - rebuild);
+      const rise = height * (0.66 + 0.045 * Math.sin(phase * Math.PI * 2 / 4.6) +
+        pull * (0.06 - 0.28 * cursor.y / height)) * (1 - 0.78 * collapse);
+      const top = base - rise;
+      const radius = Math.min(period*0.19, rise*0.68) * (1 - depth*0.48);
+      const lip = radius * (1 + 0.32 * curl);
+      const tip = top + radius*0.63 + (rise - radius*0.63) * curl;
+      const face = [
+        x + lip*0.39, top + radius*0.18 + rise*0.78*curl,
+        x - radius*0.30 + lip*curl, top + radius*0.66 + rise*0.5*curl,
+        x + lip*curl, top + radius*1.08 + (rise - radius*1.08)*curl,
+        x + radius*0.34 + lip*curl, base, x + period*0.33, base, x + period/2, base
+      ];
       if (row === 0) {
-        // Mask the rows behind the breaking face to leave a hollow barrel.
         ctx.save();
         ctx.globalAlpha = 1;
         ctx.fillStyle = 'black';
         ctx.beginPath();
-        ctx.moveTo(x + lip, top + radius*0.63);
-        ctx.bezierCurveTo(x + lip*0.39, top + radius*0.18, x - radius*0.30, top + radius*0.66, x, top + radius*1.08);
-        ctx.bezierCurveTo(x + radius*0.34, base, x + period*0.27, base, x + period/2, base);
-        ctx.lineTo(x + lip * 1.45, top + radius*0.63);
+        ctx.moveTo(x + lip, tip);
+        ctx.bezierCurveTo(...face.slice(0,6));
+        ctx.bezierCurveTo(...face.slice(6));
+        ctx.lineTo(x + lip*1.45, tip);
         ctx.fill();
         ctx.restore();
       }
       trace([
         x - period/2, base,
         x - period*0.28, base, x - radius*1.45, top, x, top,
-        x + lip*0.71, top, x + lip, top + radius*0.27, x + lip, top + radius*0.63,
-        x + lip*0.39, top + radius*0.18, x - radius*0.30, top + radius*0.66, x, top + radius*1.08,
-        x + radius*0.34, base, x + period*0.27, base, x + period/2, base
+        x + lip*0.71, top, x + lip, top + radius*0.27 + rise*0.28*curl, x + lip, tip,
+        ...face
       ], size * 0.99, row, depth * 0.82);
+      if (row === 0) spray(x + Math.min(period*0.23, height*0.53), base, phase - 1.87);
     }
   }
 }
@@ -103,7 +137,7 @@ function animate(now) {
     if (cursor.active) {
       crest += (cursor.x - crest) * (1 - Math.exp(-8 * dt));
     } else {
-      crest = (crest + dt * period * 0.105) % period;
+      crest = (crest + dt * period * 0.105) % (2 * period);
     }
     draw();
   }
@@ -114,7 +148,11 @@ function follow(event) {
   const bounds = canvas.getBoundingClientRect();
   cursor.x = event.clientX - bounds.left;
   cursor.y = event.clientY - bounds.top;
-  if (!cursor.active) crest += Math.round((cursor.x - crest) / period) * period;
+  if (!cursor.active) {
+    const shift = Math.round((cursor.x - crest) / period);
+    crest += shift * period;
+    if (shift % 2) time += 2.3;
+  }
   cursor.active = true;
 }
 function release() { cursor.active = false; }
